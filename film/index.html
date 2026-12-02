@@ -33,6 +33,7 @@ blockquote { margin:1rem 0; padding:.1rem 0 .1rem 1rem; border-left:1px solid va
 blockquote p { margin:.2rem 0; }
 p.dai-testi { font-size:.7rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--tenue); margin:2rem 0 .6rem; }
 .coppia { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2rem 0; }
+.coppia.singola { grid-template-columns:1fr; }
 figure { margin:0; }
 figure img { width:100%; aspect-ratio:640/511; object-fit:contain; display:block; background:#111; cursor:zoom-in; }
 #lente { position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.94); display:none; align-items:center; justify-content:center; flex-direction:column; cursor:zoom-out; padding:2rem; }
@@ -202,7 +203,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <p><em>Realizzazione:</em> pratica. Luci delle finestre accese a mano da dentro e sincronizzate via radio. Il respiro è un suono costruito (mantice o voce rallentata).</p>
 
-<div class="coppia"><figure><img loading="lazy" src="img/sc01-a.jpg" alt="Lars von Trier, Melancholia (2011)" /><figcaption>Lars von Trier, <em>Melancholia</em> (2011)</figcaption></figure><figure><img loading="lazy" src="img/sc01-b.jpg" alt="disegno, 2024" /><figcaption>disegno, 2024</figcaption></figure></div>
+<div class="coppia singola"><figure><img loading="lazy" src="img/sc01-a.jpg" alt="Lars von Trier, Melancholia (2011)" /><figcaption>Lars von Trier, <em>Melancholia</em> (2011)</figcaption></figure></div>
 
 <p class="dai-testi">Dai testi</p>
 
@@ -453,7 +454,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <p><em>Realizzazione:</em> <strong>proiezione mapping</strong> sulla facciata vera (proiettore e animazione preparata prima a partire da foto macro dei licheni del posto), <strong>oppure IA</strong> applicata a una ripresa fissa del muro. È la scena più adatta a un artista video del gruppo. Riferimenti: 022 (Delaunay), 038.</p>
 
-<div class="coppia"><figure><img loading="lazy" src="img/sc08-a.jpg" alt="i licheni sul muro, 2026" /><figcaption>i licheni sul muro, 2026</figcaption></figure><figure><img loading="lazy" src="img/sc08-b.jpg" alt="Robert Delaunay, Omaggio a Blériot (1914)" /><figcaption>Robert Delaunay, <em>Omaggio a Blériot</em> (1914)</figcaption></figure></div>
+<div class="coppia"><figure><img loading="lazy" src="img/sc08-a.jpg" alt="i licheni sul muro, 2026" /><figcaption>i licheni sul muro, 2026</figcaption></figure><figure><img loading="lazy" src="img/sc08-b.jpg" alt="disegno, 2024" /><figcaption>disegno, 2024</figcaption></figure></div>
 
 <p class="dai-testi">Dai testi</p>
 
@@ -967,7 +968,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 <footer><a href="https://indicibile.xyz/">INDICIBILE</a></footer>
 <script>
 // come il carosello del sito madre: un'immagine ogni due secondi e mezzo, a taglio netto
-const imgs = ["img/sc01-a.jpg", "img/sc01-b.jpg", "img/sc02-a.jpg", "img/sc02-b.jpg", "img/sc03-a.jpg", "img/sc03-b.jpg", "img/sc04-a.jpg", "img/sc04-b.jpg", "img/sc05-a.jpg", "img/sc05-b.jpg", "img/sc06-a.jpg", "img/sc06-b.jpg", "img/sc07-a.jpg", "img/sc07-b.jpg", "img/sc08-a.jpg", "img/sc08-b.jpg", "img/sc09-a.jpg", "img/sc09-b.jpg", "img/sc10-a.jpg", "img/sc10-b.jpg", "img/sc11-a.jpg", "img/sc11-b.jpg", "img/sc12-a.jpg", "img/sc12-b.jpg", "img/sc13-a.jpg", "img/sc13-b.jpg", "img/sc14-a.jpg", "img/sc14-b.jpg", "img/sc15-a.jpg", "img/sc15-b.jpg", "img/sc16-a.jpg", "img/sc16-b.jpg"];
+const imgs = ["img/sc01-a.jpg", "img/sc02-a.jpg", "img/sc02-b.jpg", "img/sc03-a.jpg", "img/sc03-b.jpg", "img/sc04-a.jpg", "img/sc04-b.jpg", "img/sc05-a.jpg", "img/sc05-b.jpg", "img/sc06-a.jpg", "img/sc06-b.jpg", "img/sc07-a.jpg", "img/sc07-b.jpg", "img/sc08-a.jpg", "img/sc08-b.jpg", "img/sc09-a.jpg", "img/sc09-b.jpg", "img/sc10-a.jpg", "img/sc10-b.jpg", "img/sc11-a.jpg", "img/sc11-b.jpg", "img/sc12-a.jpg", "img/sc12-b.jpg", "img/sc13-a.jpg", "img/sc13-b.jpg", "img/sc14-a.jpg", "img/sc14-b.jpg", "img/sc15-a.jpg", "img/sc15-b.jpg", "img/sc16-a.jpg", "img/sc16-b.jpg"];
 const s = document.getElementById("schermo");
 imgs.forEach(src => { const i = new Image(); i.src = src; });
 let k = 0;
