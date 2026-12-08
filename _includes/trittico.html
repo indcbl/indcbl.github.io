@@ -7,6 +7,11 @@
     margin: 1.5rem 0 2rem;
   }
   .trittico .posto { aspect-ratio: 3 / 4; background: center / contain no-repeat; }
+  /* sul telefono uno sotto l'altro */
+  @media (max-width: 700px) {
+    .trittico { grid-template-columns: 1fr; gap: 1rem; }
+    .trittico .posto { aspect-ratio: 1 / 1; }
+  }
 </style>
 
 <div class="trittico" aria-hidden="true">
