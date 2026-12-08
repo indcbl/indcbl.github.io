@@ -1,0 +1,36 @@
+<style>
+  /* tre posti che pescano a caso dall'archivio, ognuno col suo tempo; a volte restano vuoti */
+  .trittico {
+    width: 92vw; max-width: 1400px;
+    position: relative; left: 50%; transform: translateX(-50%);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5vw;
+    margin: 1.5rem 0 2rem;
+  }
+  .trittico .posto { aspect-ratio: 3 / 4; background: center / contain no-repeat; }
+</style>
+
+<div class="trittico" aria-hidden="true">
+  <div class="posto"></div><div class="posto"></div><div class="posto"></div>
+</div>
+
+{% assign immagini = site.static_files | where: "image", true %}
+<script>
+  const archivio = [{% for f in immagini %}{% if f.path contains "/assets/slider/" or f.path contains "/film/img/" %}"{{ f.path | relative_url }}",{% endif %}{% endfor %}];
+  const VUOTO = 0.3;            // probabilità che un posto resti vuoto
+  const caso = n => Math.floor(Math.random() * n);
+
+  document.querySelectorAll(".trittico .posto").forEach(posto => {
+    const giro = () => {
+      if (Math.random() < VUOTO) {
+        posto.style.backgroundImage = "none";
+      } else {
+        const src = archivio[caso(archivio.length)];
+        const im = new Image();
+        im.onload = () => { posto.style.backgroundImage = "url('" + src + "')"; };
+        im.src = src;
+      }
+      setTimeout(giro, 1800 + Math.random() * 3200);   // ogni posto ha il suo ritmo
+    };
+    setTimeout(giro, Math.random() * 1200);
+  });
+</script>

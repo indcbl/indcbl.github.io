@@ -2,5 +2,5 @@
 layout: home
 title:
 ---
-{% include carousel.html %}
+{% include trittico.html %}
 
