@@ -15,9 +15,7 @@ html { scroll-behavior:smooth; }
 body { margin:0; background:var(--fondo); color:var(--testo);
   font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
 main { max-width:820px; margin:0 auto; padding:0 20px 6rem; }
-.carosello { max-width:820px; margin:46px auto 0; padding:0 20px; }
-.carosello .schermo { width:100%; aspect-ratio:640/511; background:#1b1b1b center/cover no-repeat; }
-.titolo { max-width:820px; margin:0 auto; padding:1.6rem 20px 2.4rem; }
+.titolo { max-width:820px; margin:0 auto; padding:4rem 20px 2.4rem; }
 .titolo h1 { font-size:1rem; font-weight:600; letter-spacing:.32em; margin:0; color:var(--accento); }
 .titolo p { margin:.3rem 0 0; color:var(--tenue); font-size:.9rem; }
 nav.indice { position:sticky; top:0; z-index:2; background:var(--fondo); border-top:1px solid var(--linea); border-bottom:1px solid var(--linea);
@@ -32,8 +30,10 @@ h3.scena + p { color:var(--tenue); font-size:.85rem; margin-top:.2rem; }
 strong { color:var(--accento); font-weight:600; }
 em { color:#d3cec5; }
 hr { border:0; height:0; margin:0; }
-blockquote { margin:1rem 0; padding:.1rem 0 .1rem 1rem; border-left:1px solid var(--tenue); font-style:italic; color:#cfcac1; }
-blockquote p { margin:.2rem 0; }
+blockquote { margin:2.4rem 0; padding:0 0 0 1.2rem; border-left:1px solid var(--linea); color:#ddd8cf; max-width:38em; line-height:1.7; }
+blockquote p { margin:0 0 .9rem; }
+blockquote p:last-child { margin:1.1rem 0 0; font-size:.8rem; letter-spacing:.06em; color:var(--tenue); }
+blockquote em { font-size:.8em; color:var(--tenue); }
 p.dai-testi { font-size:.7rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--tenue); margin:2rem 0 .6rem; }
 .coppia { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2rem 0; }
 .coppia.singola { grid-template-columns:1fr; }
@@ -57,7 +57,6 @@ footer a { color:var(--tenue); text-decoration:none; }
 </style>
 </head>
 <body>
-<div class="carosello"><div class="schermo" id="schermo" role="img" aria-label="Immagini del film"></div></div>
 <div class="titolo">
   <h1>L'INDICIBILE</h1>
   <p>il film · cortometraggio · circa 20 minuti</p>
@@ -243,8 +242,6 @@ footer a { color:var(--tenue); text-decoration:none; }
   
   <p>«Come si fa a non inginocchiarsi, ammutolirsi e strisciare, in atto di suprema adorazione?»</p>
   
-  <p>«Il corpo supino perde il suo essere anfibio e ritorna, grossomodo, umano.» <em>(chiusa della scena 3)</em></p>
-  
   <p>— racconto collettivo 2024</p>
 </blockquote>
 
@@ -274,6 +271,12 @@ footer a { color:var(--tenue); text-decoration:none; }
   <p>«Corpo liquefatto in una pozza nera come la pece che riflette la luce lunare.»</p>
   
   <p>— testo collettivo 2025</p>
+</blockquote>
+
+<blockquote>
+  <p>«Il corpo supino perde il suo essere anfibio e ritorna, grossomodo, umano.»</p>
+  
+  <p>— racconto collettivo 2024</p>
 </blockquote>
 
 <hr />
@@ -828,13 +831,6 @@ footer a { color:var(--tenue); text-decoration:none; }
 </main>
 <footer><a href="https://indicibile.xyz/">INDICIBILE</a></footer>
 <script>
-// come il carosello del sito madre: un'immagine ogni due secondi e mezzo, a taglio netto
-const imgs = ["img/bosquet-1.jpg", "img/bosquet-2.jpg", "img/bosquet-3.jpg", "img/bosquet-4.jpg", "img/bosquet-5.jpg", "img/c001.jpg", "img/c002.jpg", "img/c006.jpg", "img/c016.jpg", "img/c017.jpg", "img/c018.jpg", "img/c100.jpg", "img/c105.jpg", "img/c106.jpg", "img/c107.jpg", "img/c109.jpg", "img/c111.jpg", "img/c112.jpg", "img/c120.jpg", "img/c127.jpg", "img/c136.jpg", "img/c140.jpg", "img/c142.jpg", "img/c156.jpg", "img/c163.jpg", "img/c180.jpg", "img/c183.jpg", "img/c191.jpg", "img/c193.jpg", "img/c205.jpg", "img/c215.jpg", "img/c224.jpg", "img/c237.jpg", "img/c252.jpg", "img/c254.jpg", "img/c259.jpg", "img/c262.jpg", "img/c270.jpg", "img/c273.jpg", "img/c282.jpg", "img/c311.jpg", "img/c312.jpg", "img/c339.jpg", "img/c366.jpg", "img/c367.jpg", "img/c379.jpg", "img/c380.jpg", "img/c382.jpg", "img/c385.jpg", "img/c387.jpg", "img/c392.jpg", "img/c395.jpg", "img/c397.jpg", "img/c409.jpg", "img/c413.jpg", "img/c416.jpg", "img/c417.jpg", "img/c422.jpg", "img/c423.jpg", "img/c425.jpg", "img/c430.jpg", "img/c442.jpg", "img/c462.jpg", "img/sc02-a.jpg", "img/sc04-b.jpg", "img/sc07-a.jpg", "img/sc07-c.jpg", "img/sc09-b.jpg", "img/sc09-d.jpg", "img/sc10-a.jpg", "img/sc11-b.jpg", "img/sc12-b.jpg", "img/sc12-d.jpg", "img/sc13-a.jpg", "img/sc15-a.jpg", "img/sc16-b.jpg", "img/sc17-b.jpg", "img/sc18-a.jpg", "img/sc18-b.jpg"];
-const s = document.getElementById("schermo");
-imgs.forEach(src => { const i = new Image(); i.src = src; });
-let k = 0;
-const mostra = () => { s.style.backgroundImage = "url(" + imgs[k] + ")"; k = (k + 1) % imgs.length; };
-mostra(); setInterval(mostra, 2500);
 // caroselli delle scene: stesso ritmo, taglio netto
 document.querySelectorAll(".scorre").forEach(sc => {
   const f = sc.querySelectorAll("figure"); let j = 0;
