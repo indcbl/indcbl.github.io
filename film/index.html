@@ -15,11 +15,14 @@ html { scroll-behavior:smooth; }
 body { margin:0; background:var(--fondo); color:var(--testo);
   font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
 main { max-width:820px; margin:0 auto; padding:0 20px 6rem; }
-.titolo { max-width:820px; margin:0 auto; padding:4rem 20px 2.4rem; }
+.carosello { max-width:820px; margin:46px auto 0; padding:0 20px; }
+.carosello .schermo { width:100%; aspect-ratio:640/511; background:#1b1b1b center/cover no-repeat; }
+.titolo { max-width:820px; margin:0 auto; padding:1.6rem 20px 2.4rem; }
 .titolo h1 { font-size:1rem; font-weight:600; letter-spacing:.32em; margin:0; color:var(--accento); }
 .titolo p { margin:.3rem 0 0; color:var(--tenue); font-size:.9rem; }
 nav.indice { position:sticky; top:0; z-index:2; background:var(--fondo); border-top:1px solid var(--linea); border-bottom:1px solid var(--linea);
-  display:flex; gap:.1rem; overflow-x:auto; padding:.4rem 1rem; font-size:13px; justify-content:center; }
+  display:flex; gap:.1rem; overflow-x:auto; padding:.4rem 1rem; font-size:13px; }
+nav.indice > :first-child { margin-left:auto; } nav.indice > :last-child { margin-right:auto; }
 nav.indice a { color:var(--tenue); text-decoration:none; padding:.35rem .5rem; }
 nav.indice a:hover { color:var(--accento); background:#333; }
 h2 { font-size:.8rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--tenue);
@@ -57,6 +60,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 </style>
 </head>
 <body>
+<div class="carosello"><div class="schermo" id="schermo" role="img" aria-label="Immagini del film"></div></div>
 <div class="titolo">
   <h1>L'INDICIBILE</h1>
   <p>il film · cortometraggio · circa 20 minuti</p>
@@ -831,6 +835,12 @@ footer a { color:var(--tenue); text-decoration:none; }
 </main>
 <footer><a href="https://indicibile.xyz/">INDICIBILE</a></footer>
 <script>
+// carosello di testa: foto non usate nelle scene, in ordine casuale, taglio netto
+const imgs = ["img/testa-003.jpg", "img/testa-004.jpg", "img/testa-011.jpg", "img/testa-013.jpg", "img/testa-015.jpg", "img/testa-099.jpg", "img/testa-101.jpg", "img/testa-102.jpg", "img/testa-103.jpg", "img/testa-104.jpg", "img/testa-113.jpg", "img/testa-116.jpg", "img/testa-117.jpg", "img/testa-121.jpg", "img/testa-128.jpg", "img/testa-130.jpg", "img/testa-139.jpg", "img/testa-155.jpg", "img/testa-165.jpg", "img/testa-168.jpg", "img/testa-174.jpg", "img/testa-176.jpg", "img/testa-187.jpg", "img/testa-190.jpg", "img/testa-194.jpg", "img/testa-196.jpg", "img/testa-197.jpg", "img/testa-204.jpg", "img/testa-240.jpg", "img/testa-241.jpg", "img/testa-243.jpg", "img/testa-244.jpg", "img/testa-246.jpg", "img/testa-249.jpg", "img/testa-253.jpg", "img/testa-257.jpg", "img/testa-258.jpg", "img/testa-260.jpg", "img/testa-331.jpg", "img/testa-342.jpg", "img/testa-368.jpg", "img/testa-378.jpg", "img/testa-384.jpg", "img/testa-393.jpg", "img/testa-394.jpg", "img/testa-410.jpg", "img/testa-419.jpg", "img/testa-433.jpg", "img/testa-445.jpg", "img/testa-450.jpg", "img/testa-458.jpg", "img/testa-468.jpg", "img/testa-470.jpg", "img/testa-475.jpg"].sort(() => Math.random() - .5);
+const s = document.getElementById("schermo");
+let k = 0;
+const mostra = () => { s.style.backgroundImage = "url(" + imgs[k] + ")"; k = (k + 1) % imgs.length; new Image().src = imgs[k]; };
+mostra(); setInterval(mostra, 2500);
 // caroselli delle scene: stesso ritmo, taglio netto
 document.querySelectorAll(".scorre").forEach(sc => {
   const f = sc.querySelectorAll("figure"); let j = 0;
