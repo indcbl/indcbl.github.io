@@ -13,9 +13,8 @@
   <div class="posto"></div><div class="posto"></div><div class="posto"></div>
 </div>
 
-{% assign immagini = site.static_files | where: "image", true %}
 <script>
-  const archivio = [{% for f in immagini %}{% if f.path contains "/assets/slider/" or f.path contains "/film/img/" %}"{{ f.path | relative_url }}",{% endif %}{% endfor %}];
+  const archivio = [{% for f in site.static_files %}{% assign est = f.extname | downcase %}{% if est == ".jpg" or est == ".jpeg" or est == ".png" or est == ".gif" %}{% if f.path contains "/assets/slider/" or f.path contains "/film/img/" %}"{{ f.path | relative_url }}",{% endif %}{% endif %}{% endfor %}];
   const VUOTO = 0.3;            // probabilità che un posto resti vuoto
   const caso = n => Math.floor(Math.random() * n);
 
