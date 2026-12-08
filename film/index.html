@@ -38,6 +38,9 @@ p.dai-testi { font-size:.7rem; font-weight:600; letter-spacing:.24em; text-trans
 .coppia { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2rem 0; }
 .coppia.singola { grid-template-columns:1fr; }
 figure { margin:0; }
+.scorre { display:grid; margin:2rem 0; }
+.scorre figure { grid-area:1/1; visibility:hidden; }
+.scorre figure.vis { visibility:visible; }
 figure img { width:100%; aspect-ratio:640/511; object-fit:contain; display:block; background:#111; cursor:zoom-in; }
 #lente { position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.94); display:none; align-items:center; justify-content:center; flex-direction:column; cursor:zoom-out; padding:2rem; }
 #lente.aperta { display:flex; }
@@ -57,9 +60,9 @@ footer a { color:var(--tenue); text-decoration:none; }
 <div class="carosello"><div class="schermo" id="schermo" role="img" aria-label="Immagini del film"></div></div>
 <div class="titolo">
   <h1>L'INDICIBILE</h1>
-  <p>il film · cortometraggio · circa 19 minuti</p>
+  <p>il film · cortometraggio · circa 20 minuti</p>
 </div>
-<nav class="indice" aria-label="Scene"><span style="padding:.35rem .5rem">scene</span><a href="#scena-1">1</a><a href="#scena-2">2</a><a href="#scena-3">3</a><a href="#scena-4">4</a><a href="#scena-5">5</a><a href="#scena-6">6</a><a href="#scena-7">7</a><a href="#scena-8">8</a><a href="#scena-9">9</a><a href="#scena-10">10</a><a href="#scena-11">11</a><a href="#scena-12">12</a><a href="#scena-13">13</a><a href="#scena-14">14</a><a href="#scena-15">15</a><a href="#scena-16">16</a></nav>
+<nav class="indice" aria-label="Scene"><span style="padding:.35rem .5rem">scene</span><a href="#scena-1">1</a><a href="#scena-2">2</a><a href="#scena-3">3</a><a href="#scena-4">4</a><a href="#scena-5">5</a><a href="#scena-6">6</a><a href="#scena-7">7</a><a href="#scena-8">8</a><a href="#scena-9">9</a><a href="#scena-10">10</a><a href="#scena-11">11</a><a href="#scena-12">12</a><a href="#scena-13">13</a><a href="#scena-14">14</a><a href="#scena-15">15</a><a href="#scena-16">16</a><a href="#scena-17">17</a></nav>
 <main>
 <p><em>Seconda stesura, dicembre 2026. Solo ciò che è stato raccontato nei testi del gruppo, dal 2023 al 2026. Da girare durante la settimana Indicibile 2027.</em></p>
 
@@ -536,7 +539,16 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-9"><span class="num">9</span>I LICHENI</h3>
+<h3 class="scena" id="scena-9"><span class="num">9</span>SCOMPARIRE ALL'ORIZZONTE</h3>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="img/bosquet-1.jpg" alt="il viale, 2025" /><figcaption>il viale, 2025</figcaption></figure><figure><img loading="lazy" src="img/bosquet-2.jpg" alt="la casa dal prato, 2025" /><figcaption>la casa dal prato, 2025</figcaption></figure><figure><img loading="lazy" src="img/bosquet-3.jpg" alt="i fiori di campo, 2025" /><figcaption>i fiori di campo, 2025</figcaption></figure><figure><img loading="lazy" src="img/bosquet-4.jpg" alt="la corteccia, 2025" /><figcaption>la corteccia, 2025</figcaption></figure><figure><img loading="lazy" src="img/bosquet-5.jpg" alt="i tronchi, 2025" /><figcaption>i tronchi, 2025</figcaption></figure></div>
+
+<blockquote>
+  <p>«Nel 2025, quando il mago metteva la musica dal balcone ad alto volume, diffondendola in tutto il giardino, ho fatto una <u>camminata lenta lungo l’asse centrale della fondazione</u>, dalla casa fino al cancello d’ingresso. L’idea era che lo spettatore, fermo al balcone, mi vedesse scomparire all’orizzonte. Poi mi sono persa nel giardino, osservando il mondo microscopico degli insetti e dei fiori di campo spontanei, a piedi scalzi sulla terra.»<br />
+  — F., racconto 2025</p>
+</blockquote>
+
+<h3 class="scena" id="scena-10"><span class="num">10</span>I LICHENI</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc09-d.jpg" alt="i licheni, macro, 2024" /><figcaption>i licheni, macro, 2024</figcaption></figure></div>
 
@@ -582,12 +594,12 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <blockquote>
   <p>«The stains start moving of their own accord, edging towards others to form entire solar systems, constellations and galaxies.»<br />
-  — racconto collettivo 2024 <em>(il tetto: scena 15)</em></p>
+  — racconto collettivo 2024 <em>(il tetto: scena 16)</em></p>
 </blockquote>
 
 <hr />
 
-<h3 class="scena" id="scena-10"><span class="num">10</span>IL TEMPIO</h3>
+<h3 class="scena" id="scena-11"><span class="num">11</span>IL TEMPIO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc15-a.jpg" alt="il Telescopio, 2026" /><figcaption>il Telescopio, 2026</figcaption></figure></div>
 
@@ -613,7 +625,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <blockquote>
   <p>«After the tortuous ascent into the dark gorge of the house, we reappear on its roof.»<br />
-  — racconto collettivo 2024 <em>(la scala come gola: scene 10 e 15)</em></p>
+  — racconto collettivo 2024 <em>(la scala come gola: scene 11 e 16)</em></p>
 </blockquote>
 
 <blockquote>
@@ -643,7 +655,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-11"><span class="num">11</span>IL CERCHIO</h3>
+<h3 class="scena" id="scena-12"><span class="num">12</span>IL CERCHIO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc07-a.jpg" alt="Incisione Flammarion (1888), autore ignoto" /><figcaption>Incisione Flammarion (1888), autore ignoto</figcaption></figure></div>
 
@@ -699,7 +711,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-12"><span class="num">12</span>IL LUOGO</h3>
+<h3 class="scena" id="scena-13"><span class="num">13</span>IL LUOGO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc12-d.jpg" alt="l'altare, 2023" /><figcaption>l'altare, 2023</figcaption></figure></div>
 
@@ -720,7 +732,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-13"><span class="num">13</span>LA BIMBA-ALBERO</h3>
+<h3 class="scena" id="scena-14"><span class="num">14</span>LA BIMBA-ALBERO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc11-b.jpg" alt="Michelangelo, Il peccato originale" /><figcaption>Michelangelo, <em>Il peccato originale</em></figcaption></figure></div>
 
@@ -766,7 +778,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-14"><span class="num">14</span>IL FUOCO</h3>
+<h3 class="scena" id="scena-15"><span class="num">15</span>IL FUOCO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc16-b.jpg" alt="luce rossa, 2026" /><figcaption>luce rossa, 2026</figcaption></figure></div>
 
@@ -807,7 +819,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <blockquote>
   <p>«Joining the chorus of laughter surrounding an egg.»<br />
-  — racconto collettivo 2024 <em>(l'uovo: scene 5 e 14)</em></p>
+  — racconto collettivo 2024 <em>(l'uovo: scene 5 e 15)</em></p>
 </blockquote>
 
 <blockquote>
@@ -817,7 +829,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-15"><span class="num">15</span>LA LUNA SUL TETTO</h3>
+<h3 class="scena" id="scena-16"><span class="num">16</span>LA LUNA SUL TETTO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc17-b.jpg" alt="le coperte sulla cupola, 2024" /><figcaption>le coperte sulla cupola, 2024</figcaption></figure></div>
 
@@ -883,7 +895,7 @@ footer a { color:var(--tenue); text-decoration:none; }
 
 <hr />
 
-<h3 class="scena" id="scena-16"><span class="num">16</span>L'ARRIVO</h3>
+<h3 class="scena" id="scena-17"><span class="num">17</span>L'ARRIVO</h3>
 
 <div class="coppia singola"><figure><img loading="lazy" src="img/sc04-b.jpg" alt="la Casa, 2026" /><figcaption>la Casa, 2026</figcaption></figure></div>
 
@@ -987,12 +999,17 @@ footer a { color:var(--tenue); text-decoration:none; }
 <footer><a href="https://indicibile.xyz/">INDICIBILE</a></footer>
 <script>
 // come il carosello del sito madre: un'immagine ogni due secondi e mezzo, a taglio netto
-const imgs = ["img/sc02-a.jpg", "img/sc04-b.jpg", "img/sc07-a.jpg", "img/sc07-c.jpg", "img/sc09-b.jpg", "img/sc09-d.jpg", "img/sc10-a.jpg", "img/sc11-b.jpg", "img/sc12-b.jpg", "img/sc12-d.jpg", "img/sc13-a.jpg", "img/sc15-a.jpg", "img/sc16-b.jpg", "img/sc17-b.jpg", "img/sc18-a.jpg", "img/sc18-b.jpg"];
+const imgs = ["img/bosquet-1.jpg", "img/bosquet-2.jpg", "img/bosquet-3.jpg", "img/bosquet-4.jpg", "img/bosquet-5.jpg", "img/sc02-a.jpg", "img/sc04-b.jpg", "img/sc07-a.jpg", "img/sc07-c.jpg", "img/sc09-b.jpg", "img/sc09-d.jpg", "img/sc10-a.jpg", "img/sc11-b.jpg", "img/sc12-b.jpg", "img/sc12-d.jpg", "img/sc13-a.jpg", "img/sc15-a.jpg", "img/sc16-b.jpg", "img/sc17-b.jpg", "img/sc18-a.jpg", "img/sc18-b.jpg"];
 const s = document.getElementById("schermo");
 imgs.forEach(src => { const i = new Image(); i.src = src; });
 let k = 0;
 const mostra = () => { s.style.backgroundImage = "url(" + imgs[k] + ")"; k = (k + 1) % imgs.length; };
 mostra(); setInterval(mostra, 2500);
+// caroselli delle scene: stesso ritmo, taglio netto
+document.querySelectorAll(".scorre").forEach(sc => {
+  const f = sc.querySelectorAll("figure"); let j = 0;
+  setInterval(() => { f[j].classList.remove("vis"); j = (j + 1) % f.length; f[j].classList.add("vis"); }, 2500);
+});
 // immagini intere a tutto schermo
 const lente = document.createElement("div"); lente.id = "lente";
 lente.innerHTML = '<img alt=""><p></p>'; document.body.appendChild(lente);
