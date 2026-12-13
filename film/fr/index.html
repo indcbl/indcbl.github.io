@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Indicible · le film</title>
+<link rel="alternate" hreflang="it" href="https://indicibile.xyz/film/">
+<link rel="alternate" hreflang="fr" href="https://indicibile.xyz/film/fr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Script d'un court métrage : un poème visuel tourné avec les masques.">
+<style>
+:root { --fondo:#000; --testo:#e6e2da; --tenue:#9a958c; --linea:#3a3a3a; --accento:#fafafa; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--fondo); color:var(--testo);
+  font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width:820px; margin:0 auto; padding:0 20px 6rem; }
+.carosello { max-width:820px; margin:46px auto 0; padding:0 20px; }
+.carosello .schermo { width:100%; aspect-ratio:640/511; background:#1b1b1b center/cover no-repeat; }
+.titolo { max-width:820px; margin:0 auto; padding:1.6rem 20px 2.4rem; }
+.titolo { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
+.titolo p.lingua { margin:0; font-size:.8rem; letter-spacing:.16em; white-space:nowrap; }
+.titolo p.lingua a { color:var(--tenue); text-decoration:none; padding:.2rem .3rem; }
+.titolo p.lingua a:hover { color:var(--accento); }
+.titolo p.lingua b { color:var(--accento); font-weight:600; padding:.2rem .3rem; }
+.titolo h1 { font-size:1rem; font-weight:600; letter-spacing:.32em; margin:0; color:var(--accento); }
+.titolo p { margin:.3rem 0 0; color:var(--tenue); font-size:.9rem; }
+nav.indice { position:sticky; top:0; z-index:2; background:var(--fondo); border-top:1px solid var(--linea); border-bottom:1px solid var(--linea);
+  display:flex; gap:.1rem; overflow-x:auto; padding:.4rem 1rem; font-size:13px; }
+nav.indice > :first-child { margin-left:auto; } nav.indice > :last-child { margin-right:auto; }
+nav.indice a { color:var(--tenue); text-decoration:none; padding:.35rem .5rem; }
+nav.indice a:hover { color:var(--accento); background:#333; }
+h2 { font-size:.8rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--tenue);
+  margin:4.5rem 0 1rem; }
+h3.scena { font-size:1rem; font-weight:600; letter-spacing:.22em; margin:6rem 0 .3rem; color:var(--accento); scroll-margin-top:3.5rem; }
+h3.scena .num { display:block; font-size:2.6rem; letter-spacing:0; font-weight:300; line-height:1.1; color:var(--tenue); }
+h3.scena + p { color:var(--tenue); font-size:.9rem; line-height:1.6; margin:.6rem 0 0; max-width:38em; }
+h3.scena + p em { color:inherit; }
+h3.scena + p strong { color:var(--testo); font-weight:500; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+strong { color:var(--accento); font-weight:600; }
+em { color:#d3cec5; }
+hr { border:0; height:0; margin:0; }
+blockquote { margin:2.4rem 0; padding:0 0 0 1.2rem; border-left:1px solid var(--linea); color:#ddd8cf; max-width:38em; line-height:1.7; }
+blockquote p { margin:0 0 .9rem; }
+blockquote p:last-child { margin:1.1rem 0 0; font-size:.8rem; letter-spacing:.06em; color:var(--tenue); }
+blockquote em { font-size:.8em; color:var(--tenue); }
+p.dai-testi { font-size:.7rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--tenue); margin:2rem 0 .6rem; }
+.coppia { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2rem 0; }
+.coppia.singola { grid-template-columns:1fr; }
+figure { margin:0; }
+.scorre { display:grid; margin:2rem 0; }
+.scorre figure { grid-area:1/1; visibility:hidden; }
+.scorre figure.vis { visibility:visible; }
+figure img { width:100%; aspect-ratio:640/511; object-fit:contain; display:block; background:#111; cursor:zoom-in; }
+#lente { position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.94); display:none; align-items:center; justify-content:center; flex-direction:column; cursor:zoom-out; padding:2rem; }
+#lente.aperta { display:flex; }
+#lente img { max-width:100%; max-height:calc(100vh - 6rem); object-fit:contain; }
+#lente p { color:var(--tenue); font-size:13px; margin:.8rem 0 0; text-align:center; }
+figcaption { font-size:12px; color:var(--tenue); margin-top:.3rem; }
+table { border-collapse:collapse; width:100%; font-size:.82rem; margin:1.5rem 0; }
+th, td { border-bottom:1px solid var(--linea); padding:.5rem .4rem; text-align:left; vertical-align:top; }
+th { color:var(--tenue); font-weight:600; }
+ul { padding-left:1.2rem; }
+a { color:inherit; }
+footer { text-align:center; color:var(--tenue); font-size:.8rem; letter-spacing:.2em; padding:3rem 1rem; }
+footer a { color:var(--tenue); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="carosello"><div class="schermo" id="schermo" role="img" aria-label="Images du film"></div></div>
+<div class="titolo">
+  <div><h1>L'INDICIBLE</h1>
+  <p>notes pour un film · environ 16 minutes</p></div>
+  <p class="lingua"><a href="../" hreflang="it" lang="it">IT</a> · <b>FR</b></p>
+</div>
+<nav class="indice" aria-label="Scènes"><span style="padding:.35rem .5rem">scènes</span><a href="#scena-1">1</a><a href="#scena-2">2</a><a href="#scena-3">3</a><a href="#scena-4">4</a><a href="#scena-5">5</a><a href="#scena-6">6</a><a href="#scena-7">7</a><a href="#scena-8">8</a><a href="#scena-9">9</a><a href="#scena-10">10</a><a href="#scena-11">11</a><a href="#scena-12">12</a><a href="#scena-13">13</a><a href="#scena-14">14</a></nav>
+<main>
+<p><em>Traduction française de la deuxième version (décembre 2026). Uniquement ce qui a été raconté dans les textes du groupe, de 2023 à 2026. À tourner pendant la semaine Indicibile 2027. Les citations en anglais restent dans leur langue d'origine.</em></p>
+
+<hr />
+
+<h2>1. Le film</h2>
+
+<p>Une fois par an, un groupe de personnes se retrouve dans une ferme du Salento. Pendant quelques jours, il prépare le lieu et se prépare lui-même, puis il vit ensemble une expérience d'états modifiés de conscience, du coucher du soleil à l'aube.</p>
+
+<p>Le film compose ce qui a été vécu et écrit au fil des années : la préparation, le cercle, les visions, la lune sur le toit, la mer. Tous portent un masque, expérimentateurs et accompagnateurs. Les mots sont ceux des récits. Les titres apparaissent comme des cartons.</p>
+
+<p>Le film cherche pourquoi ces masques se retrouvent, chaque année, justement là. À la fin de chaque scène revient un indice : la mer, le coucher de soleil qui ne finit pas, la lune, la Maison.</p>
+
+<p>C'est une proposition ouverte, un travail en devenir.</p>
+
+<hr />
+
+<h2>2. Lieux</h2>
+
+<ul>
+<li><strong>La Maison</strong> : la façade aux lichens, la cuisine, les chambres, l'escalier étroit avec les bougies.</li>
+<li><strong>Le Télescope</strong> : l'enfilade des pièces du premier étage, de fenêtre en fenêtre, d'est en ouest. À l'ouest le soleil se couche, à l'est la lune se lève. Au centre, la pièce à la voûte en étoile.</li>
+<li><strong>Le toit</strong> : la terrasse et la coupole centrale, surélevée.</li>
+<li><strong>La petite terrasse nord-ouest</strong>, devant le mur aux lichens.</li>
+<li><strong>La clairière du mûrier</strong> : le cercle des matelas et la table-autel.</li>
+<li><strong>L'Hortus conclusus</strong> : le jardin clos, l'allée centrale, le grand cyprès au fond, les figuiers de Barbarie, le mandarinier.</li>
+<li><strong>Le mur d'enceinte</strong> : le portail, la haie, le champ, la tour au loin.</li>
+<li><strong>Le cercle de pierres en étoile</strong>, pour le feu.</li>
+<li><strong>La mer.</strong></li>
+</ul>
+
+<hr />
+
+<h2>3. Personnages</h2>
+
+<p>Les masques sont ceux que le groupe s'est donnés dans le volume de 2023, avec quelques figures nées dans les récits suivants.</p>
+
+<ul>
+<li><strong>La Chouette</strong> : demande une glace, dit que c'est toujours maintenant.</li>
+<li><strong>La Colombe</strong> : regarde les nuages former un cercle ; voit en noir et blanc.</li>
+<li><strong>L'Enfant</strong> : rêve de voler autour de la maison ; se fait arbre.</li>
+<li><strong>Le Renard roux</strong> : rêve de l'Enfant en vol ; cherche le Voyageur.</li>
+<li><strong>La Portugaise</strong> : cherche le Voyageur avec le Renard roux ; voit les lichens s'allumer.</li>
+<li><strong>Le Voyageur</strong> : marche le long de la limite.</li>
+<li><strong>Le Trickster</strong> : une plume de perroquet au chapeau ; fume, boit, distribue les petits verres.</li>
+<li><strong>Le Mage</strong> : prépare l'eau aux herbes, chante doucement.</li>
+<li><strong>Le Grand Professeur</strong> : dit que la solution à la glace, c'est de la faire fondre.</li>
+<li><strong>La Botaniste et l'Entomologiste</strong> : étudient les fleurs avec des lunettes grossissantes.</li>
+<li><strong>Le Maître de l'eau</strong> : offre l'eau et la projette au visage.</li>
+<li><strong>L'Homme-arbre</strong> : joue du tambour.</li>
+<li><strong>Les accompagnateurs</strong> : restent sobres, veillent, soutiennent.</li>
+</ul>
+
+<hr />
+
+<h2>4. Scènes</h2>
+
+<h3 class="scena" id="scena-1"><span class="num">1</span>L'AUBE ET LA MER</h3>
+
+<p><em>Depuis le toit, caméra fixe vers l'est : le ciel passe du sombre au bleu clair. Coupe sur la mer. Aucun dialogue.</em><br />
+<strong>Lieu</strong> le toit ; la mer · <strong>Moment</strong> aube · <strong>Son</strong> silence, puis la mer · <strong>Masques</strong> la Chouette, la Portugaise, la Colombe · <strong>Indice</strong> insert final : la mer</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc18-b.jpg" alt="la fenêtre, 2026" /></figure><figure><img loading="lazy" src="../img/c191.jpg" alt="la mer entre les rochers" /></figure><figure><img loading="lazy" src="../img/c416.jpg" alt="la mer au crépuscule" /></figure><figure><img loading="lazy" src="../img/c417.jpg" alt="l'eau" /></figure><figure><img loading="lazy" src="../img/c180.jpg" alt="l'aube entre les arbres" /></figure></div>
+
+<blockquote>
+  <p>« Nous sommes sur le toit, la Portugaise et moi, et nous voyons l'aube, le ciel passer du sombre au bleu clair, les étoiles disparaître, nous voulons la mer, mais la Colombe garde les clés. »</p>
+  
+  <p>— le Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Et puis nous allons à la mer. »</p>
+  
+  <p>« Au réveil : joie sereine, épuisement, émerveillement. »</p>
+  
+  <p>— I., compte rendu 2026</p>
+</blockquote>
+
+<blockquote>
+  <p>« Voici les restes d'une Étoile qui lentement s'éteint, que nous avons d'abord fait briller ensemble. »</p>
+  
+  <p>— le Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« De nouveau nous redécouvrons la couleur de la Terre qui se teinte autour de nous. »</p>
+  
+  <p>« L'écheveau se défait et chacun rejoint son lit. »</p>
+  
+  <p>« Je me réveille avec une grande envie de vivre. »</p>
+  
+  <p>— la Portugaise, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Comment sera-ce de revenir aux conversations avec les gens après ce Voyage ? »</p>
+  
+  <p>— le Voyageur, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-2"><span class="num">2</span>LE CROCODILE</h3>
+
+<p><em>Les masques allongés sur le sol, caméra à terre. Mouvements très lents. Pour finir, une seule figure couchée sur le dos.</em><br />
+<strong>Lieu</strong> les pièces du premier étage, la longue fenêtre · <strong>Moment</strong> nuit de pleine lune · <strong>Son</strong> le souffle de la mer, au loin · <strong>Masques</strong> tous · <strong>Indice</strong> insert final : la lune</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc09-b.jpg" alt="la lune, dessin, 2024" /></figure><figure><img loading="lazy" src="../img/c254.jpg" alt="les carreaux" /></figure><figure><img loading="lazy" src="../img/c205.jpg" alt="le sol et le tapis" /></figure><figure><img loading="lazy" src="../img/c106.jpg" alt="le lézard sur le tronc" /></figure></div>
+
+<blockquote>
+  <p>« Ils le savaient fait de ciment, mais maintenant ils le découvrent chaud, bien plus doux qu'on ne l'aurait pensé, avant. »</p>
+  
+  <p>« Avec l'agilité d'un lézard, et la lenteur d'un crocodile. »</p>
+  
+  <p>« Maison ; maintenant le lieu est maison, et la maison est le lieu. »</p>
+  
+  <p>« Maison, maison, maison. Cafausica. »</p>
+  
+  <p>« The house feels mystical, as if placed on sacred land, just in the right spot. »</p>
+  
+  <p>« L'image de la pleine lune, cadrée au centre d'une longue fenêtre, se fixe […] avec l'évidence d'un drapeau : l'étendard de notre sujétion. »</p>
+  
+  <p>« Comment ne pas s'agenouiller, se taire et ramper, en acte d'adoration suprême ? »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<blockquote>
+  <p>« Je me sens dans le nombril dansant de la maison. »</p>
+  
+  <p>— la Portugaise, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Chaque pierre est installée dans son emboîtement parfait. »</p>
+  
+  <p>— l'Enfant volante, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« En son honneur toute la Maison est un haut-parleur cosmique. »</p>
+  
+  <p>« Le souffle de la mer qui se fait sonore, arrivant de loin pour caresser les organes de la maison. »</p>
+  
+  <p>« L'espace de la fondation est le contenant de cette expérience. Il est devenu un microcosme. »</p>
+  
+  <p>« Le sol absorbe nos corps dans sa chaleur. »</p>
+  
+  <p>« I become the spider. My monkey instincts revive. »</p>
+  
+  <p>« Corps liquéfié en une flaque noire comme la poix qui reflète la lumière lunaire. »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<blockquote>
+  <p>« Le corps couché sur le dos perd son être amphibie et redevient, en gros, humain. »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-3"><span class="num">3</span>LE RÊVE COMMUN</h3>
+
+<p><em>Le rêve, filmé directement : l'Enfant, masquée, vole autour de la maison ; la caméra tourne avec elle autour du toit.</em><br />
+<strong>Lieu</strong> autour de la Maison, au-dessus du toit · <strong>Moment</strong> nuit · <strong>Son</strong> à décider · <strong>Masques</strong> l'Enfant · <strong>Indice</strong> insert final : la Maison vue d'en haut</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc18-a.jpg" alt="Iouri Norstein, Le Hérisson dans le brouillard (1975)" /></figure><figure><img loading="lazy" src="../img/c282.jpg" alt="All our time on this earth is just a dream" /></figure><figure><img loading="lazy" src="../img/c016.jpg" alt="la maison la nuit" /></figure><figure><img loading="lazy" src="../img/c392.jpg" alt="la maison dans le noir" /></figure></div>
+
+<blockquote>
+  <p>« Le Renard roux rêve d'un enfant napolitain qui vole autour de la maison ; l'Enfant volante, qui dormait non loin de lui, rêve effectivement de voler autour de la maison […]. »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-4"><span class="num">4</span>LE VOYAGEUR</h3>
+
+<p><em>Le Voyageur, masqué, marche le long du mur d'enceinte sans jamais le franchir. Caméra à l'épaule, à sa hauteur.</em><br />
+<strong>Lieu</strong> le mur d'enceinte, le champ · <strong>Moment</strong> à décider · <strong>Son</strong> à décider · <strong>Masques</strong> le Voyageur ; le Renard roux et la Portugaise qui le cherchent · <strong>Indice</strong> insert final : la lune</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc10-a.jpg" alt="Caspar David Friedrich, Le Voyageur contemplant une mer de nuages (1818)" /></figure><figure><img loading="lazy" src="../img/c002.jpg" alt="l'allée" /></figure><figure><img loading="lazy" src="../img/c111.jpg" alt="le sentier" /></figure><figure><img loading="lazy" src="../img/c156.jpg" alt="le champ" /></figure><figure><img loading="lazy" src="../img/c397.jpg" alt="l'allée vers la maison" /></figure></div>
+
+<blockquote>
+  <p>« CRAC, cette sphère se brise, je renifle mes mains et une odeur embryonnaire m'envahit les sens. C'est un œuf. »</p>
+  
+  <p>« Non, je dois rester sur la limite et la suivre, rester entre les choses, ne pas les dépasser. »</p>
+  
+  <p>— le Voyageur, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Une fausse porte, peinte, avec un vrai rideau. »</p>
+  
+  <p>« Et le seuil est un champ aride avec la maison en miniature. »</p>
+  
+  <p>— le Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« The moon triumphs giantly among the black silhouettes of the trees, bold as a sign on the edge of a lost road. »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<blockquote>
+  <p>« C'est nous qui devenons rétrogrades ! La Lune nous devance et nous ne la suivons pas. »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-5"><span class="num">5</span>L'ABLUTION</h3>
+
+<p><em>Plan fixe et frontal : les masques alignés sous l'arbre regardent la caméra. L'un après l'autre, l'eau fleurie versée sur la tête ; les pétales à terre. Seul le son de l'eau.</em><br />
+<strong>Lieu</strong> la clairière du mûrier, sous l'arbre · <strong>Moment</strong> à décider · <strong>Son</strong> l'eau ; le chant doux du Mage · <strong>Masques</strong> tous ; le Mage · <strong>Indice</strong> insert final : le coucher de soleil</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc07-c.jpg" alt="l'eau fleurie, 2025" /></figure><figure><img loading="lazy" src="../img/c413.jpg" alt="l'eau fleurie" /></figure><figure><img loading="lazy" src="../img/c006.jpg" alt="les petits verres" /></figure><figure><img loading="lazy" src="../img/c140.jpg" alt="la cruche et les verres" /></figure><figure><img loading="lazy" src="../img/c142.jpg" alt="la cruche" /></figure></div>
+
+<blockquote>
+  <p>« Nous nous retrouvons en cercle, sous un arbre, nous nous versons sur la tête une eau très parfumée. »</p>
+  
+  <p>— le Voyageur, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« L'ablution réciproque avec l'eau fleurie […] est le moment où je me rends enfin compte d'être sur le seuil de la fusion avec le reste de l'univers. »</p>
+  
+  <p>« En substituant au masque de tous les jours un masque de plus, plus bariolé peut-être, mais toujours artificiel. »</p>
+  
+  <p>— I., compte rendu 2026</p>
+</blockquote>
+
+<blockquote>
+  <p>« Nous devenons des enfants, rieurs et sans méchanceté. »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Quelle joie de pouvoir retourner en enfance pendant quelques heures, pour ensuite grandir un peu quand l'effet s'évanouit. »</p>
+  
+  <p>— le Mage, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Je cherche une étoffe pour m'en faire un manteau et je la trouve. Royal, voici mes compagnons avec qui je ne parviens pas à proférer un mot, mais à être corps et écoute. »</p>
+  
+  <p>— le Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« C'était de l'eau dans le puits. C'était de l'eau dehors. C'était de l'eau partout. »</p>
+  
+  <p>« Ode à l'eau, pour m'avoir appris à être goutte d'un fleuve qui coule sans cesse. »</p>
+  
+  <p>« Les vibrations du tambour agitaient l'eau qui coulait vers le centre. »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-6"><span class="num">6</span>DISPARAÎTRE À L'HORIZON</h3>
+
+<p><em>Depuis le balcon, cadrage fixe dans l'axe : la marche jusqu'à disparaître, la musique toujours forte. Puis caméra à l'épaule, tout près : insectes, fleurs, pieds nus.</em><br />
+<strong>Lieu</strong> le jardin de la fondation : le balcon, l'axe central, le portail · <strong>Moment</strong> après-midi · <strong>Son</strong> musique à plein volume depuis le balcon · <strong>Masques</strong> F. · <strong>Indice</strong> insert final : le coucher de soleil</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/bosquet-1.jpg" alt="l'allée" /></figure><figure><img loading="lazy" src="../img/bosquet-2.jpg" alt="la maison depuis le pré" /></figure><figure><img loading="lazy" src="../img/bosquet-3.jpg" alt="les fleurs des champs" /></figure><figure><img loading="lazy" src="../img/bosquet-4.jpg" alt="l'écorce" /></figure><figure><img loading="lazy" src="../img/bosquet-5.jpg" alt="les troncs" /></figure></div>
+
+<blockquote>
+  <p>« Quand le mage mettait la musique à plein volume depuis le balcon, la diffusant dans tout le jardin, j'ai fait une <u>marche lente le long de l'axe central de la fondation</u>, de la maison jusqu'au portail d'entrée. L'idée était que le spectateur, immobile au balcon, me voie disparaître à l'horizon. Puis je me suis perdue dans le jardin, en observant le monde microscopique des insectes et des fleurs des champs spontanées, pieds nus sur la terre. »</p>
+  
+  <p>— F., récit 2025</p>
+</blockquote>
+
+<h3 class="scena" id="scena-7"><span class="num">7</span>LES LICHENS</h3>
+
+<p><em>Le mur comme un écran : caméra fixe, frontale. Macro lente sur les taches ; la lumière monte jusqu'à ce que la façade se remplisse d'étoiles.</em><br />
+<strong>Lieu</strong> la petite terrasse nord-ouest, le mur aux lichens · <strong>Moment</strong> à décider · <strong>Son</strong> à décider · <strong>Masques</strong> la Portugaise · <strong>Indice</strong> insert final : la façade de la Maison</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc09-d.jpg" alt="les lichens, macro, 2024" /></figure><figure><img loading="lazy" src="../img/c001.jpg" alt="les lichens sur le mur" /></figure><figure><img loading="lazy" src="../img/c112.jpg" alt="le lichen orange" /></figure><figure><img loading="lazy" src="../img/c215.jpg" alt="le lichen, macro" /></figure><figure><img loading="lazy" src="../img/c259.jpg" alt="le lichen gris" /></figure></div>
+
+<blockquote>
+  <p>« “Asseyez-vous et regardez !” nous suggérait l'un des participants, en nous invitant à observer le mur en face de nous comme s'il était un écran. »</p>
+  
+  <p>« Je les pense comme d'humbles gardiens du temps. »</p>
+  
+  <p>« Un seuil entre micro-individualité et macro-collectivité ; un seuil gardé par les lichens. »</p>
+  
+  <p>— <em>Soglia Licheni</em> (2026)</p>
+</blockquote>
+
+<blockquote>
+  <p>« Chaque petite tache des lichens commence à devenir lumineuse jusqu'à ce que la façade se remplisse d'étoiles, émettant de la lumière. »</p>
+  
+  <p>— la Portugaise, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Même la façade de la maison cafausica à un certain moment s'est multipliée, se stratifiant en de nombreux plans de fumée grise. jamais vue aussi belle. »</p>
+  
+  <p>— la Colombe, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« The entire piano nobile becomes a screen that we unfold with our eyes – an open-air cinema in broad daylight. »</p>
+  
+  <p>« We stare at the fossil lichen wall, yellow brown mineral painting, time. »</p>
+  
+  <p>« We feel the urge to sink our teeth into the wall. We could eat it alive. »</p>
+  
+  <p>« The stains start moving of their own accord, edging towards others to form entire solar systems, constellations and galaxies. » <em>(le toit : scène 13)</em></p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-8"><span class="num">8</span>LA VOÛTE EN ÉTOILE</h3>
+
+<p><em>Travelling le long de l'enfilade des pièces, de fenêtre en fenêtre. Sous la voûte en étoile, en contre-plongée.</em><br />
+<strong>Lieu</strong> le Télescope, la pièce à la voûte en étoile · <strong>Moment</strong> nuit, à la lueur des bougies · <strong>Son</strong> à décider · <strong>Masques</strong> à décider · <strong>Indice</strong> insert final : la lune</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc15-a.jpg" alt="le Télescope, 2026" /></figure><figure><img loading="lazy" src="../img/c100.jpg" alt="la voûte" /></figure></div>
+
+<blockquote>
+  <p>« Je me retrouve dans un Temple, c'est-à-dire la pièce centrale du premier étage qui, avec sa haute voûte en étoile, s'est transformée […] en une majestueuse cathédrale. »</p>
+  
+  <p>« La seule chose que je sache dire maintenant, le mantra que je répète et me répète, c'est : “un petit morceau à la fois”. »</p>
+  
+  <p>— I., compte rendu 2026</p>
+</blockquote>
+
+<blockquote>
+  <p>« La Lune est ici où j'étais quand j'étais avant. »</p>
+  
+  <p>— le Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-9"><span class="num">9</span>L'ESCALIER</h3>
+
+<p><em>L'escalier étroit, seulement des bougies. La caméra monte avec les masques, une marche à la fois ; la musique grandit à chaque marche. À mi-chemin, un embouteillage : tous immobiles entre les ombres.</em><br />
+<strong>Lieu</strong> l'escalier étroit, du premier étage au toit · <strong>Moment</strong> coucher de soleil · <strong>Son</strong> la musique qui monte à chaque marche · <strong>Masques</strong> tous · <strong>Indice</strong> insert final : la lune dans la grande fenêtre</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/c387.jpg" alt="l'escalier étroit" /></figure><figure><img loading="lazy" src="../img/c380.jpg" alt="le couloir sombre" /></figure></div>
+
+<blockquote>
+  <p>« De la transe, le réveil est un bond, une renaissance et une descente aux enfers de l'escalier aztèque ; les bougies sur les marches multiplient les ombres, le pas est incertain, la lumière faible, le volume de la musique augmente à chaque marche. »</p>
+  
+  <p>« We reach the Casa and I prepare to enter, but the wall of sound paralyses me, and the rectangular, luminous, alien object that dominates it seems unapproachable. [A.] […] comes to my rescue, gently manipulating the liquid surface and dissolving the invisible barrier that prevented me from entering the staircase. »</p>
+  
+  <p>« Here a labyrinth of Aztec shadows […] leads us with measured slowness to the upper floor. »</p>
+  
+  <p>« Like the candles someone had placed on the steps and at the landing, turning a shabby stairwell into a place of indescribable beauty that keeps us glued to the spot, in rapture. »</p>
+  
+  <p>« Dans les escaliers étroits poussent des aquarelles de plantes médicinales qui ondoient à la lumière des bougies. »</p>
+  
+  <p>« After the tortuous ascent into the dark gorge of the house, we reappear on its roof. » <em>(l'escalier comme gorge : scènes 9 et 13)</em></p>
+  
+  <p>« En descendant dans les organes de la maison sonore, nous nous laissons porter par ses parois molles. »</p>
+  
+  <p>« We glide down the stairs, literally, since our spine has become so flexible as to espouse the contours of each step. »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<blockquote>
+  <p>« I feel deep care for the candle on the stairs. One dies another is born. »</p>
+  
+  <p>« Où nous mèneront ces escaliers liquides ? »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<blockquote>
+  <p>« Tous commencent à monter l'escalier qui mène au toit, très étroit et dense de bougies. Puis je monte moi aussi derrière F. Mais il y a un embouteillage à mi-chemin […]. »</p>
+  
+  <p>— I., compte rendu 2026</p>
+</blockquote>
+
+<blockquote>
+  <p>« Tu sais monter un escalier ? »</p>
+  
+  <p>— le Convive de pierre, dans le récit du Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-10"><span class="num">10</span>LE CERCLE</h3>
+
+<p><em>Plan fixe en plongée : le cercle des masques sur les matelas, immobiles. Puis, de face, la nature morte de l'autel : l'os, le cactus, le dictionnaire, la couverture rouge, la grenade, les lichens. Maracas et chant doux.</em><br />
+<strong>Lieu</strong> la clairière du mûrier, le cercle des matelas · <strong>Moment</strong> à décider · <strong>Son</strong> maracas, le chant léger du Mage · <strong>Masques</strong> tous ; le Mage · <strong>Indice</strong> insert final : la grenade</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc07-a.jpg" alt="Gravure Flammarion (1888), auteur inconnu" /></figure><figure><img loading="lazy" src="../img/c382.jpg" alt="l'œil" /></figure><figure><img loading="lazy" src="../img/c311.jpg" alt="le soleil" /></figure><figure><img loading="lazy" src="../img/sc12-d.jpg" alt="l'autel, 2023" /></figure></div>
+
+<blockquote>
+  <p>« J'ai regardé les nuages. incroyablement ils faisaient, juste au-dessus de nos têtes, un cercle. comme nous. »</p>
+  
+  <p>« Je voyais de grands drapés (du velours, surtout, beige ou bleu clair ou jaune) tournoyer comme une danse électrique de loïe fuller. »</p>
+  
+  <p>— la Colombe, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Je vois un lion […] mais il se transforme aussitôt en squelette entre les flammes qui l'enveloppent. Je demande la protection pour le groupe : des ailes immenses se déploient sur nous. »</p>
+  
+  <p>« Je sombre quelques instants dans une transe hypnotique rythmée par les maracas au son serpentin et par le chant léger du Mage assis à côté de moi. »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« A circle in a square, we drink two cups of honey ginger mushroom tea. One for the sun. One for the moon. »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<blockquote>
+  <p>« Dans le cercle, chacun selon ses poses, la Compagnie cherche le silence. »</p>
+  
+  <p>« Le sol se fait fractal, s'entrelace, résonne, s'illumine. »</p>
+  
+  <p>— le Renard roux, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Goût d'humus dans la bouche. »</p>
+  
+  <p>— l'Enfant volante, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Des petites boules qui flottent comme les gouttes d'huile dans le jus de la mozzarella. »</p>
+  
+  <p>— la Colombe, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Je vois ce tissu lumineux qui englobe une planète. »</p>
+  
+  <p>— le Voyageur, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-11"><span class="num">11</span>L'ENFANT-ARBRE</h3>
+
+<p><em>Plan fixe et frontal : l'Enfant, masquée, sous l'arbre, regarde la caméra. Un seul geste lent : les bras deviennent des branches. Le bruissement des feuilles, rien d'autre.</em><br />
+<strong>Lieu</strong> sous l'arbre · <strong>Moment</strong> à décider · <strong>Son</strong> le bruissement des feuilles · <strong>Masques</strong> l'Enfant, la Chouette · <strong>Indice</strong> insert final : le lieu, l'arbre et la clairière</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc11-b.jpg" alt="Michel-Ange, Le Péché originel" /></figure><figure><img loading="lazy" src="../img/c183.jpg" alt="l'arbre habillé" /></figure><figure><img loading="lazy" src="../img/c270.jpg" alt="l'arbre" /></figure><figure><img loading="lazy" src="../img/c252.jpg" alt="le nœud dans l'écorce" /></figure></div>
+
+<blockquote>
+  <p>« J'écoute le bruissement des feuilles et je me fais arbre, mes bras se ramifient. »</p>
+  
+  <p>« Ses racines, efflorescentes sur le sol, s'animent de lumière jaune et dorée, il palpite de sève. »</p>
+  
+  <p>« La Chouette, assise à côté de moi, dit “il ne me parle pas”, je réponds “tu dois te mettre à l'écoute”. »</p>
+  
+  <p>— l'Enfant volante, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« La voûte en étoile, un artefact humain enfant de la même création que l'arbre. »</p>
+  
+  <p>— l'Enfant volante, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« L'Enfant me dit que les champignons parlent, mais qu'il faut les écouter ! »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Je vois des mains qui sortent des cimes des arbres, m'appellent et m'invitent à aller vers elles. »</p>
+  
+  <p>— le Voyageur, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Devenir écorce, qui ensuite tombe ; j'étais peut-être venu pour ça, me gratter l'écorce. »</p>
+  
+  <p>— le Chat-Ours, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Every breath digs my body deeper into the grass. »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-12"><span class="num">12</span>LE FEU</h3>
+
+<p><em>Nuit, le cercle de pierres en étoile. Les masques éclairés seulement par le feu ; le livre qui brûle.</em><br />
+<strong>Lieu</strong> le cercle de pierres en étoile · <strong>Moment</strong> nuit · <strong>Son</strong> le feu, les rires · <strong>Masques</strong> tous · <strong>Indice</strong> insert final : la lune</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc16-b.jpg" alt="lumière rouge, 2026" /></figure><figure><img loading="lazy" src="../img/c224.jpg" alt="le feu dans le poêle" /></figure><figure><img loading="lazy" src="../img/c339.jpg" alt="le feu dans le cercle" /></figure><figure><img loading="lazy" src="../img/c462.jpg" alt="la lumière rouge" /></figure><figure><img loading="lazy" src="../img/c442.jpg" alt="la flamme" /></figure></div>
+
+<blockquote>
+  <p>« Find the magic book in the house. With a doglike flair it appears under my hands. The pentagram book is burned in the pentagram fire. »</p>
+  
+  <p>« I crash to the ground on a mattress that was magically waiting for me, exhausted and fulfilled. »</p>
+  
+  <p>« Le feu veut toujours son gardien. »</p>
+  
+  <p>« Une étoile, rouge de flammes, architectures mythiques et démons hurlants se passent le relais. »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<blockquote>
+  <p>« Le cercle de pierres au centre du jardin est vide, mais il est clair qu'il n'est pas seulement le lieu du départ de chacun, mais aussi celui du retour. »</p>
+  
+  <p>« Joining the chorus of laughter surrounding an egg. » <em>(l'œuf : scènes 4 et 12)</em></p>
+  
+  <p>« Bread, wine and fire. People are regaining their previous selves. »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<blockquote>
+  <p>« Le feu se dessinait en s'allumant dans nos yeux dans le monde et le monde dans la chaleur des yeux. »</p>
+  
+  <p>— la Portugaise, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Le feu crépite au parfum du laurier et aux grains de sel. »</p>
+  
+  <p>— l'Enfant volante, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-13"><span class="num">13</span>LA LUNE SUR LE TOIT</h3>
+
+<p><em>Plan fixe : les couvertures colorées sur la coupole, les masques assis face à la caméra, immobiles. Le soleil qui ne descend pas ; puis, derrière eux, la lune.</em><br />
+<strong>Lieu</strong> le toit, la coupole · <strong>Moment</strong> coucher de soleil, puis la lune · <strong>Son</strong> à décider · <strong>Masques</strong> tous · <strong>Indice</strong> insert final : le coucher de soleil qui ne finit pas, puis la lune</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc17-b.jpg" alt="les couvertures sur la coupole, 2024" /></figure><figure><img loading="lazy" src="../img/c395.jpg" alt="la lune dans l'herbe" /></figure><figure><img loading="lazy" src="../img/c193.jpg" alt="la lanterne" /></figure><figure><img loading="lazy" src="../img/c312.jpg" alt="la lune sur la mer" /></figure></div>
+
+<blockquote>
+  <p>« Après le coucher du soleil, Paradjanov : comme dans le film “Sayat Nova, la couleur de la grenade”, les couvertures sur la coupole colorent la terrasse grise et relâchent la chaleur accumulée pendant la journée. »</p>
+  
+  <p>« Les mains, tendues vers le ciel, en tiennent les fils, d'un blanc très ténu : ce sont les liens entre les molécules d'un immense cristal, les connexions d'une coupole géodésique de Buckminster Fuller, grande comme tout le visible au-dessus de nous. »</p>
+  
+  <p>« Le soleil ne descend plus, non seulement il s'arrête, par moments il remonte. »</p>
+  
+  <p>« Sous nos corps, la pierre qui nous porte devient un tapis liquide et flottant de lichens dansants. »</p>
+  
+  <p>« Boum. Explosion atomique, lune rouge qui se lève. »</p>
+  
+  <p>« Lune qui devient nèfle et mandarine, nous embrasse et nous enveloppe de sa lumière. »</p>
+  
+  <p>« “Non e' per niente tonda,” we declare, as if the scales had fallen from our eyes. »</p>
+  
+  <p>« Softness. We eat the moon. Its a flavor to cry for. »</p>
+  
+  <p>— récit collectif 2024</p>
+</blockquote>
+
+<blockquote>
+  <p>« R. objecte que la Lune pourtant semble un peu écrasée, ou de travers. »</p>
+  
+  <p>« Et le coucher de soleil devient éternel : un or infini qui se dilate dans toutes les directions de l'espace et du temps. »</p>
+  
+  <p>— I., compte rendu 2026</p>
+</blockquote>
+
+<blockquote>
+  <p>« Powermoon in Scorpio, shine your wisdom on us. »</p>
+  
+  <p>« Marcher sur le reflet de la lune. »</p>
+  
+  <p>« Le firmament sous nos pieds. »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<hr />
+
+<h3 class="scena" id="scena-14"><span class="num">14</span>L'ARRIVÉE</h3>
+
+<p><em>Nuit : une voiture s'arrête devant la maison, les phares s'éteignent. Les masques descendent. Obscurité et grillons. Dernier plan : la façade.</em><br />
+<strong>Lieu</strong> devant la Maison · <strong>Moment</strong> nuit · <strong>Son</strong> la voiture qui s'arrête, les grillons · <strong>Masques</strong> tous · <strong>Indice</strong> insert final : la Maison, puis la mer la nuit, seulement le son</p>
+
+<div class="scorre"><figure class="vis"><img loading="lazy" src="../img/sc04-b.jpg" alt="la Maison, 2026" /></figure><figure><img loading="lazy" src="../img/c105.jpg" alt="la maison depuis le jardin" /></figure><figure><img loading="lazy" src="../img/c107.jpg" alt="le portail vert" /></figure><figure><img loading="lazy" src="../img/c237.jpg" alt="la porte" /></figure><figure><img loading="lazy" src="../img/c136.jpg" alt="la maison au coucher du soleil" /></figure></div>
+
+<blockquote>
+  <p>« Ils ont laissé la voiture mourante à la casse dans les Abruzzes, ils arriveront tard dans la nuit avec une autre voiture de location. »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Il a suffi de descendre de voiture le soir, devant la maison, dans l'obscurité débordante du parfum de toutes les fleurs sauvages du jardin non fauché. »</p>
+  
+  <p>« Cette lueur qui reste dans les yeux de ceux qui y ont été et ont partagé des situations et des sensations difficilement imaginables pour qui ne sait pas. »</p>
+  
+  <p>« Cette sorte de famille d'élection que nous avons formée avec le temps. »</p>
+  
+  <p>« L'art d'être ensemble, de vivre et de cohabiter. »</p>
+  
+  <p>« Tout bouge, toujours. Et nous sommes ici pour danser. Pour nous rencontrer et nous reconnaître dans la danse. »</p>
+  
+  <p>« Petit à petit la famille indicible arrive. »</p>
+  
+  <p>« Bientôt on commence à percevoir la vibration de l'énergie qui se crée chaque fois que nous nous réunissons en ce lieu magique. »</p>
+  
+  <p>— I., compte rendu 2026</p>
+</blockquote>
+
+<blockquote>
+  <p>« Cher indicible, quand je t'ai retrouvé, j'ai cru que nos vies sont faites d'entrelacs, une constellation de moments éphémères où, comme par magie, il est possible de se reconnaître mutuellement. »</p>
+  
+  <p>« Quelle réalité se crée quand deux allumettes voisines brûlent ensemble ? »</p>
+  
+  <p>« N'aie pas peur de te perdre toi-même et ce que tu as fait, parce que les autres sont en toi. »</p>
+  
+  <p>« Les Indicibles sont des êtres humains en connexion avec les éléments. »</p>
+  
+  <p>« Quand tu es sous la surface, ne te presse pas de remonter. »</p>
+  
+  <p>— texte collectif 2025</p>
+</blockquote>
+
+<blockquote>
+  <p>« Nous avions vécu quelque chose d'extraordinaire en prenant part à un seul écheveau. »</p>
+  
+  <p>— la Portugaise, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Y avoir été, et je n'étais pas seul, chacun avec des surfaces différentes, c'était beau. »</p>
+  
+  <p>— le Chat-Ours, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<blockquote>
+  <p>« Chacune et chacun était à ce moment-là un univers ouvert. »</p>
+  
+  <p>— <em>Soglia Licheni</em> (2026)</p>
+</blockquote>
+
+<blockquote>
+  <p>« Le groupe change et inclut les nouvelles présences. »</p>
+  
+  <p>— la Chouette, <em>L'Indicible</em>, 2023</p>
+</blockquote>
+
+<hr />
+
+<h2>5. Ajouter une scène</h2>
+
+<p>Chaque scène naît de quelque chose que quelqu'un a vécu à Indicibile : s'il y a un moment que tu aimerais voir dans le film, raconte-le. Un exemple est la <a href="#scena-6">scène 6</a>, <em>Disparaître à l'horizon</em>.</p>
+
+<p><strong>Quoi envoyer</strong></p>
+
+<ul>
+<li><strong>Le récit</strong>, à la première personne, même bref : ce qui s'est passé, où, à quel moment.</li>
+<li><em>Si tu veux :</em> de une à cinq photos sans visages reconnaissables, ou un dessin ; une idée de comment la tourner, même en une seule phrase.</li>
+</ul>
+
+<p><strong>Où l'envoyer</strong></p>
+
+<p>À <a href="mailto:indicibili@protonmail.com">indicibili@protonmail.com</a>.</p>
+
+</main>
+<footer><a href="https://indicibile.xyz/">INDICIBILE</a></footer>
+<script>
+// cambio lingua: resta sulla stessa scena
+document.querySelectorAll(".lingua a").forEach(a => a.addEventListener("click", () => { a.href = a.getAttribute("href").split("#")[0] + location.hash; }));
+// carosello di testa: foto non usate nelle scene, in ordine casuale, taglio netto
+const imgs = ["../img/testa-003.jpg", "../img/testa-004.jpg", "../img/testa-013.jpg", "../img/testa-015.jpg", "../img/testa-099.jpg", "../img/testa-101.jpg", "../img/testa-102.jpg", "../img/testa-103.jpg", "../img/testa-104.jpg", "../img/testa-113.jpg", "../img/testa-116.jpg", "../img/testa-117.jpg", "../img/testa-121.jpg", "../img/testa-128.jpg", "../img/testa-130.jpg", "../img/testa-139.jpg", "../img/testa-155.jpg", "../img/testa-165.jpg", "../img/testa-168.jpg", "../img/testa-174.jpg", "../img/testa-176.jpg", "../img/testa-187.jpg", "../img/testa-190.jpg", "../img/testa-194.jpg", "../img/testa-196.jpg", "../img/testa-197.jpg", "../img/testa-204.jpg", "../img/testa-240.jpg", "../img/testa-241.jpg", "../img/testa-243.jpg", "../img/testa-244.jpg", "../img/testa-246.jpg", "../img/testa-249.jpg", "../img/testa-253.jpg", "../img/testa-257.jpg", "../img/testa-258.jpg", "../img/testa-260.jpg", "../img/testa-331.jpg", "../img/testa-342.jpg", "../img/testa-368.jpg", "../img/testa-378.jpg", "../img/testa-384.jpg", "../img/testa-393.jpg", "../img/testa-394.jpg", "../img/testa-410.jpg", "../img/testa-419.jpg", "../img/testa-433.jpg", "../img/testa-445.jpg", "../img/testa-450.jpg", "../img/testa-458.jpg", "../img/testa-468.jpg", "../img/testa-470.jpg", "../img/testa-475.jpg", "../img/testa-c109.jpg", "../img/testa-c120.jpg", "../img/testa-c127.jpg", "../img/testa-c163.jpg", "../img/testa-c262.jpg", "../img/testa-c273.jpg", "../img/testa-c366.jpg", "../img/testa-c367.jpg", "../img/testa-c379.jpg", "../img/testa-c385.jpg", "../img/testa-c409.jpg", "../img/testa-c422.jpg", "../img/testa-c423.jpg", "../img/testa-c425.jpg", "../img/testa-c430.jpg", "../img/testa-sc02-a.jpg", "../img/testa-sc12-b.jpg", "../img/testa-sc13-a.jpg"].sort(() => Math.random() - .5);
+const s = document.getElementById("schermo");
+let k = 0;
+const mostra = () => { s.style.backgroundImage = "url(" + imgs[k] + ")"; k = (k + 1) % imgs.length; new Image().src = imgs[k]; };
+mostra(); setInterval(mostra, 2500);
+// caroselli delle scene: stesso ritmo, taglio netto
+document.querySelectorAll(".scorre").forEach(sc => {
+  const f = sc.querySelectorAll("figure"); let j = 0;
+  setInterval(() => { f[j].classList.remove("vis"); j = (j + 1) % f.length; f[j].classList.add("vis"); }, 2500);
+});
+// immagini intere a tutto schermo
+const lente = document.createElement("div"); lente.id = "lente";
+lente.innerHTML = '<img alt=""><p></p>'; document.body.appendChild(lente);
+document.querySelectorAll("figure img").forEach(im => im.addEventListener("click", () => {
+  lente.querySelector("img").src = im.src;
+  lente.querySelector("p").innerHTML = im.closest("figure").querySelector("figcaption")?.innerHTML || "";
+  lente.classList.add("aperta");
+}));
+lente.addEventListener("click", () => lente.classList.remove("aperta"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") lente.classList.remove("aperta"); });
+</script>
+</body>
+</html>
